@@ -2,12 +2,13 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-const PHONE = "+91 98765 43210";
-const PHONE_HREF = "tel:+919876543210";
+const PHONE = "+91 82878 71015";
+const PHONE_HREF = "tel:+918287871015";
 const WHATSAPP_URL =
-  "https://wa.me/919876543210?text=" +
+  "https://wa.me/918287871015?text=" +
   encodeURIComponent("Hi Gymshala! I want to book a free trial workout.");
-const MAP_QUERY = "Model Town, Ludhiana, Punjab";
+const MAP_QUERY =
+  "Shop No. 105, First Floor, DDA Market, Block BG 6, Paschim Vihar, Delhi 110063";
 const DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   MAP_QUERY
 )}`;
@@ -41,7 +42,7 @@ export default function Contact() {
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#0b0b0b]">
-        <div className="pointer-events-none absolute -left-32 top-0 h-[320px] w-[320px] rounded-full bg-[#feff00]/10 blur-[120px]" />
+        <div className="pointer-events-none absolute -left-32 top-0 h-[320px] w-[320px] rounded-none bg-[#feff00]/10 blur-[120px]" />
         <div data-aos="fade-up" className="relative mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8 sm:pb-28 sm:pt-16 lg:px-10">
           <p className="text-xs font-bold tracking-[0.2em] text-[#feff00]">
             GET IN TOUCH
@@ -102,7 +103,7 @@ export default function Contact() {
               >
                 {PHONE}
               </a>
-              <p className="mt-1 text-sm text-gray-700">Mon – Sat, 5 AM – 10 PM</p>
+              <p className="mt-1 text-sm text-gray-700">Mon – Sat · 6 AM – 11 PM</p>
             </div>
 
             {/* Location */}
@@ -124,9 +125,9 @@ export default function Contact() {
               </p>
               <p className="mt-1 text-lg font-extrabold">Visit Our Gym</p>
               <p className="mt-3 text-sm leading-relaxed text-gray-700">
-                Model Town,
+                Shop No. 105, First Floor, DDA Market,
                 <br />
-                Ludhiana (Punjab), India
+                Block BG-6, Paschim Vihar, Delhi 110063
               </p>
             </a>
 
@@ -167,11 +168,11 @@ export default function Contact() {
               <div className="mt-3 flex flex-col gap-1.5 text-sm text-gray-700">
                 <p className="flex justify-between gap-2">
                   <span>Mon – Sat</span>
-                  <span className="text-right">5 AM – 10 PM</span>
+                  <span className="text-right">6 AM – 11 PM</span>
                 </p>
                 <p className="flex justify-between gap-2">
                   <span>Sunday</span>
-                  <span className="text-right">7 AM – 11 AM</span>
+                  <span className="text-right">Closed</span>
                 </p>
               </div>
             </div>

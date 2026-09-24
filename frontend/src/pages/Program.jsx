@@ -118,9 +118,8 @@ const allPrograms = [
 ];
 
 const batches = [
-  { title: "Morning Batches", time: "5 AM – 10 AM", days: "Mon – Sat" },
-  { title: "Evening Batches", time: "4 PM – 10 PM", days: "Mon – Sat" },
-  { title: "Sunday", time: "7 AM – 11 AM", days: "Recovery & cardio only" },
+  { title: "Morning Batches", time: "6 AM – 10 AM", days: "Mon – Sat" },
+  { title: "Evening Batches", time: "4 PM – 11 PM", days: "Mon – Sat" },
 ];
 
 export default function Program() {
@@ -130,7 +129,7 @@ export default function Program() {
 
       {/* Page header */}
       <section className="relative overflow-hidden border-b border-white/10">
-        <div className="pointer-events-none absolute -left-32 top-0 h-[320px] w-[320px] rounded-full bg-[#feff00]/10 blur-[120px]" />
+        <div className="pointer-events-none absolute -left-32 top-0 h-[320px] w-[320px] rounded-none bg-[#feff00]/10 blur-[120px]" />
         <div data-aos="fade-up" className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
           <p className="text-xs font-bold tracking-widest text-[#feff00]">
             OUR PROGRAMS
@@ -205,7 +204,7 @@ export default function Program() {
           <h2 className="text-center text-2xl font-black uppercase sm:text-3xl">
             Batch <span className="text-[#feff00]">Timings</span>
           </h2>
-          <div data-aos="fade-up" className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:gap-5">
+          <div data-aos="fade-up" className="mx-auto mt-8 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5">
             {batches.map((b) => (
               <div
                 key={b.title}

@@ -58,7 +58,7 @@ export default function MembershipPlans() {
   return (
     <section className="relative overflow-hidden bg-[#060606] py-16 text-white sm:py-20 lg:py-24">
       {/* ambient glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#feff00]/[0.06] blur-[140px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-none bg-[#feff00]/[0.06] blur-[140px]" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 ">
         {/* Header */}
@@ -127,7 +127,7 @@ export default function MembershipPlans() {
                 {(p.id === "yearly" ? yearlyFeatures : p.features).map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-sm">
                     <span
-                      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${p.highlight
+                      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-none ${p.highlight
                         ? "bg-[#feff00]/15 text-[#feff00]"
                         : "bg-[#feff00]/15 text-[#feff00]"
                         }`}
@@ -160,8 +160,8 @@ export default function MembershipPlans() {
 
         <p data-aos="fade-up" className="mt-8 text-center text-xs text-gray-500 sm:text-sm">
           All plans include GST invoice · Pause anytime on Yearly · Call{" "}
-          <a href="tel:+919876543210" className="font-semibold text-[#feff00]">
-            +91 98765 43210
+          <a href="tel:+918287871015" className="font-semibold text-[#feff00]">
+            +91 82878 71015
           </a>{" "}
           for a free trial workout
         </p>

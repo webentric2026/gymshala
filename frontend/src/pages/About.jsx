@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import about from "../assets/imgs/gym-6.jpeg";
 
 const values = [
   {
@@ -45,7 +46,7 @@ export default function About() {
 
       {/* Page header */}
       <section className="relative overflow-hidden border-b border-white/10">
-        <div className="pointer-events-none absolute -left-32 top-0 h-[320px] w-[320px] rounded-full bg-[#feff00]/10 blur-[120px]" />
+        <div className="pointer-events-none absolute -left-32 top-0 h-[320px] w-[320px] rounded-none bg-[#feff00]/10 blur-[120px]" />
         <div data-aos="fade-up" className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
           <p className="text-xs font-bold tracking-widest text-[#feff00]">
             ABOUT US
@@ -54,8 +55,8 @@ export default function About() {
             More Than Just <span className="text-stroke">A Gym</span>
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
-            For 10+ years, Gymshala has helped Ludhiana get stronger — with
-            honest coaching, modern equipment and a 4.5-star rated experience.
+            For 10+ years, Gymshala has helped Paschim Vihar get stronger — with
+            honest coaching, modern equipment and a 4-star rated experience.
           </p>
         </div>
       </section>
@@ -64,7 +65,7 @@ export default function About() {
       <section data-aos="fade-up" className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:px-10">
         <div className="overflow-hidden rounded-none border border-white/10">
           <img
-            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop"
+            src={about}
             alt="Inside the Gymshala training floor"
             loading="lazy"
             className="block h-64 w-full object-cover sm:h-80"
@@ -78,7 +79,7 @@ export default function About() {
             Gymshala started with a single room, a few dumbbells and one
             belief — that fitness should be simple, affordable and guided by
             people who genuinely care. A decade later, that belief runs a
-            full-floor fitness club in Model Town.
+            full-floor fitness club in Paschim Vihar, Delhi.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-gray-300 sm:text-[15px]">
             Every member gets a structured plan, regular assessments and a
@@ -86,10 +87,10 @@ export default function About() {
             why they bring their friends.
           </p>
           <ul className="mt-6 flex flex-col gap-3">
-            {["10+ years of coaching experience", "Certified trainers in every batch", "4.5-star Google rating from members"].map(
+            {["10+ years of coaching experience", "Certified trainers in every batch", "4-star rating from members", "No supplement sales pressure — just honest training"].map(
               (t) => (
                 <li key={t} className="flex items-start gap-2.5 text-sm text-gray-200">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#feff00]/15 text-[#feff00]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-none bg-[#feff00]/15 text-[#feff00]">
                     <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={3}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
@@ -134,7 +135,7 @@ export default function About() {
               Your first workout is <span className="text-[#feff00]">free</span>
             </h2>
             <p className="mt-2 text-sm text-gray-400 sm:text-base">
-              Walk in any day between 5 AM – 10 PM and train with a coach.
+              Walk in Mon – Sat between 6 AM – 11 PM and train with a coach.
             </p>
           </div>
           <div className="flex shrink-0 gap-3">

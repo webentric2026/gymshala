@@ -1,4 +1,7 @@
 import { useRef, useState } from "react";
+import trainer from "../assets/imgs/g10.jpeg";
+import equipment from "../assets/imgs/gym-2.jpeg";
+import diet_plan from "../assets/imgs/diet-plan.png";
 
 const cards = [
   {
@@ -7,7 +10,7 @@ const cards = [
     tagSuffix: "CERTIFIED",
     title: "Certified Trainers",
     desc: "Qualified coaches who correct every rep and push you further.",
-    img: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop",
+    img: trainer,
     alt: "Trainer coaching a member in the gym",
     highlight: false,
   },
@@ -25,7 +28,7 @@ const cards = [
     tagSuffix: "MODERN",
     title: "Modern Equipment",
     desc: "Imported machines, free weights and a dedicated cardio zone.",
-    img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop",
+    img: equipment,
     alt: "Modern gym floor with rows of equipment",
     highlight: false,
   },
@@ -35,7 +38,7 @@ const cards = [
     tagSuffix: "DIET PLANS",
     title: "Personal Diet Plans",
     desc: "Simple veg and non-veg meal plans built around your goal.",
-    img: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=800&auto=format&fit=crop",
+    img: diet_plan,
     alt: "Healthy balanced meal bowl",
     highlight: false,
   },
@@ -105,7 +108,7 @@ export default function WhyChooseUs() {
             <button
               onClick={() => scroll("prev")}
               aria-label="Previous"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00] active:scale-90"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00] active:scale-90"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -114,7 +117,7 @@ export default function WhyChooseUs() {
             <button
               onClick={() => scroll("next")}
               aria-label="Next"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00] active:scale-90"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00] active:scale-90"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -215,9 +218,9 @@ export default function WhyChooseUs() {
               / {String(cards.length).padStart(2, "0")}
             </span>
           </span>
-          <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/10">
+          <div className="h-[3px] flex-1 overflow-hidden rounded-none bg-white/10">
             <div
-              className="h-full rounded-full bg-[#feff00] transition-[width] duration-150"
+              className="h-full rounded-none bg-[#feff00] transition-[width] duration-150"
               style={{ width: `${Math.max(8, progress * 100)}%` }}
             />
           </div>

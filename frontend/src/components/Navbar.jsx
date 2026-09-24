@@ -18,7 +18,7 @@ const desktopLink = ({ isActive }) =>
   }`;
 
 const mobileLink = ({ isActive }) =>
-  `block rounded-lg px-3 py-3 text-base font-medium transition ${isActive
+  `block rounded-none px-3 py-3 text-base font-medium transition ${isActive
     ? "bg-[#feff00]/10 text-[#feff00]"
     : "text-white/90 hover:bg-white/5 hover:text-[#feff00]"
   }`;
@@ -71,10 +71,10 @@ export default function Navbar() {
               />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
-            <span className="truncate">Model Town, Ludhiana, Punjab</span>
+            <span className="truncate">shop no 105, first floor, DDA Market, Block BG 6, Paschim Vihar, Delhi, 110063</span>
           </span>
           <a
-            href="tel:+919876543210"
+            href="tel:+918287871015"
             className="inline-flex shrink-0 items-center gap-1.5 transition hover:text-[#feff00]"
           >
             <svg
@@ -90,7 +90,7 @@ export default function Navbar() {
                 d="M3 5.5C3 4.1 4.1 3 5.5 3h2L9 7l-1.5 1.5a12 12 0 0 0 5 5L14 12l4 1.5v2c0 1.4-1.1 2.5-2.5 2.5C9.6 18 6 14.4 6 8.5L3 8V5.5z"
               />
             </svg>
-            +91 98765 43210
+            +91 82878 71015
           </a>
         </div>
       </div>
@@ -135,7 +135,7 @@ export default function Navbar() {
           {/* Desktop CTA */}
           <Link
             to="/contact"
-            className="hidden rounded-md bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur transition hover:bg-[#feff00] hover:text-black lg:inline-block"
+            className="hidden rounded-none bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur transition hover:bg-[#feff00] hover:text-black lg:inline-block"
           >
             Join Now
           </Link>
@@ -145,7 +145,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="relative z-[60] inline-flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-md bg-white/10 text-white lg:hidden"
+            className="relative z-[60] inline-flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-none bg-white/10 text-white lg:hidden"
           >
             <span
               className={`block h-[2px] w-5 bg-current transition-all duration-300 ${open ? "translate-y-[7px] rotate-45" : ""
@@ -201,7 +201,7 @@ export default function Navbar() {
                     href="#"
                     tabIndex={open ? 0 : -1}
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg px-3 py-3 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#feff00]"
+                    className="block rounded-none px-3 py-3 text-base font-medium text-white/90 transition hover:bg-white/5 hover:text-[#feff00]"
                   >
                     {link.label}
                   </a>
@@ -213,7 +213,7 @@ export default function Navbar() {
             to="/contact"
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
-            className={`mt-4 block rounded-lg bg-[#feff00] px-3 py-3 text-center text-base font-semibold text-black transition-all duration-300 ${open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
+            className={`mt-4 block rounded-none bg-[#feff00] px-3 py-3 text-center text-base font-semibold text-black transition-all duration-300 ${open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
               }`}
             style={{ transitionDelay: open ? "350ms" : "0ms" }}
           >
@@ -224,9 +224,9 @@ export default function Navbar() {
               }`}
             style={{ transitionDelay: open ? "420ms" : "0ms" }}
           >
-            <p>Model Town, Ludhiana, Punjab</p>
-            <a href="tel:+919876543210" className="mt-1 block text-[#feff00]">
-              +91 98765 43210
+            <p>Paschim Vihar, Delhi</p>
+            <a href="tel:+918287871015" className="mt-1 block text-[#feff00]">
+              +91 82878 71015
             </a>
           </div>
         </div>

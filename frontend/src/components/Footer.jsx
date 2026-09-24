@@ -42,7 +42,7 @@ export default function Footer() {
                   key={s.label}
                   href="#"
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-gray-300 transition hover:border-[#feff00] hover:text-[#feff00]"
+                  className="flex h-9 w-9 items-center justify-center rounded-none border border-white/15 text-gray-300 transition hover:border-[#feff00] hover:text-[#feff00]"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>
                     <path d={s.path} />
@@ -96,16 +96,16 @@ export default function Footer() {
               Visit Us
             </h3>
             <ul className="mt-4 flex flex-col gap-3 text-sm text-gray-400">
-              <li>Model Town, Ludhiana, Punjab</li>
+              <li>Shop No. 105, DDA Market, BG-6, Paschim Vihar, Delhi 110063</li>
               <li>
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+918287871015"
                   className="transition hover:text-[#feff00]"
                 >
-                  +91 98765 43210
+                  +91 82878 71015
                 </a>
               </li>
-              <li>Mon – Sat · 5 AM – 10 PM</li>
+              <li>Mon – Sat · 6 AM – 11 PM</li>
             </ul>
             <Link
               to="/contact"

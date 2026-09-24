@@ -5,8 +5,8 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#060606] text-white">
       {/* ambient glows */}
-      <div className="pointer-events-none absolute -left-40 top-0 h-[480px] w-[480px] rounded-full bg-[#feff00]/10 blur-[140px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full bg-[#feff00]/10 blur-[140px]" />
+      <div className="pointer-events-none absolute -left-40 top-0 h-[480px] w-[480px] rounded-none bg-[#feff00]/10 blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-none bg-[#feff00]/10 blur-[140px]" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 pb-10 pt-8 sm:px-8 sm:pb-12 md:pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:px-10 lg:pb-12 lg:pt-8">
         {/* Left copy */}
@@ -34,7 +34,7 @@ export default function Hero() {
           <div data-aos="fade-up" data-aos-delay="240" className="mt-6 flex justify-center sm:justify-start">
             <Link
               to="/contact"
-              className="rounded-md bg-[#feff00] px-7 py-3 text-sm font-semibold text-black shadow-[0_0_30px_rgba(254,255,0,0.3)] transition hover:brightness-110 active:scale-95"
+              className="rounded-none bg-[#feff00] px-7 py-3 text-sm font-semibold text-black shadow-[0_0_30px_rgba(254,255,0,0.3)] transition hover:brightness-110 active:scale-95"
             >
               Get Started
             </Link>
@@ -43,7 +43,7 @@ export default function Hero() {
 
         {/* Right visual */}
         <div data-aos="zoom-in" data-aos-delay="120" className="relative flex items-center justify-center lg:justify-center">
-          {/* yellow ring */}
+          {/* round backdrop + offset outline frame */}
           <div
             aria-hidden
             className="absolute h-[220px] w-[220px] rounded-full bg-[#3d3d08] sm:h-[280px] sm:w-[280px] lg:h-[300px] lg:w-[300px] xl:h-[340px] xl:w-[340px] 2xl:h-[400px] 2xl:w-[400px]"
@@ -57,7 +57,7 @@ export default function Hero() {
           <img
             src={hero}
             alt="Fitness athlete"
-            className="relative z-10 h-[260px] w-auto rounded-b-[2rem] object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] sm:h-[320px] lg:h-[330px] xl:h-[370px] 2xl:h-[430px]"
+            className="relative z-10 h-[260px] w-auto object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] sm:h-[320px] lg:h-[330px] xl:h-[370px] 2xl:h-[430px]"
             loading="eager"
           />
 
@@ -76,7 +76,7 @@ export default function Hero() {
         <div className="mx-auto grid max-w-6xl grid-cols-3 divide-x divide-white/10 px-5 sm:px-8 lg:px-10">
           <div data-aos="fade-up" className="px-2 py-3 text-center sm:py-4">
             <p className="text-xl font-black text-[#feff00] sm:text-3xl">
-              10+
+              15+
             </p>
             <p className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-gray-400 sm:text-xs sm:normal-case sm:tracking-normal">
               Years of Service
@@ -84,14 +84,8 @@ export default function Hero() {
           </div>
           <div data-aos="fade-up" data-aos-delay="100" className="px-2 py-3 text-center sm:py-4">
             <p className="inline-flex items-center justify-center gap-1 text-xl font-black text-[#feff00] sm:text-3xl">
-              4.5
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4 fill-current sm:h-6 sm:w-6"
-                aria-hidden
-              >
-                <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" />
-              </svg>
+              4+
+
             </p>
             <p className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-gray-400 sm:text-xs sm:normal-case sm:tracking-normal">
               Rating on Google

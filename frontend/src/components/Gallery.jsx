@@ -1,34 +1,40 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import g1 from "../assets/imgs/g1.jpeg";
+import g2 from "../assets/imgs/g2.jpeg";
+import g3 from "../assets/imgs/g3.jpeg";
+import g4 from "../assets/imgs/g15.jpeg";
+import g5 from "../assets/imgs/g14.jpeg";
+import g6 from "../assets/imgs/g17.jpeg";
 
 const photos = [
   {
-    src: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop",
+    src: g1,
     alt: "Gym strength training floor",
     label: "Strength Zone",
   },
   {
-    src: "https://images.unsplash.com/photo-1571902943202-507ec2618e38?q=80&w=800&auto=format&fit=crop",
+    src: g2,
     alt: "Athlete training in dark gym",
     label: "Functional Area",
   },
   {
-    src: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop",
+    src: g3,
     alt: "Member lifting dumbbells",
     label: "Free Weights",
   },
   {
-    src: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop",
+    src: g4,
     alt: "Woman doing fitness workout",
     label: "Group Classes",
   },
   {
-    src: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop",
+    src: g5,
     alt: "Personal training session",
     label: "Personal Training",
   },
   {
-    src: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800&auto=format&fit=crop",
+    src: g6,
     alt: "Woman working out on gym machine",
     label: "Cardio Zone",
   },
@@ -86,7 +92,7 @@ export default function Gallery() {
             <button
               onClick={() => scroll("prev")}
               aria-label="Previous photos"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00] active:scale-90"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00] active:scale-90"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -95,7 +101,7 @@ export default function Gallery() {
             <button
               onClick={() => scroll("next")}
               aria-label="Next photos"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00] active:scale-90"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00] active:scale-90"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -137,9 +143,9 @@ export default function Gallery() {
               / {String(photos.length).padStart(2, "0")}
             </span>
           </span>
-          <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/10">
+          <div className="h-[3px] flex-1 overflow-hidden rounded-none bg-white/10">
             <div
-              className="h-full rounded-full bg-[#feff00] transition-[width] duration-150"
+              className="h-full rounded-none bg-[#feff00] transition-[width] duration-150"
               style={{ width: `${Math.max(8, progress * 100)}%` }}
             />
           </div>

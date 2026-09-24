@@ -4,49 +4,19 @@ import Footer from "../components/Footer";
 
 const reviews = [
   {
-    name: "Rohit Sharma",
+    name: "Unish Dhawan",
     rating: 5,
-    text: "Best gym in Ludhiana, hands down. Trainers actually watch your form and the diet chart helped me drop 12 kg in 4 months.",
+    text: "Nice gym for workout, friendly staff and no selling of supplements or shots.",
   },
   {
-    name: "Simran Kaur",
+    name: "Chaitanya",
     rating: 5,
-    text: "As a beginner I was nervous, but the coaches made everything easy. Morning batches are the best — never overcrowded.",
+    text: "Best gym in the area. Safe and comfortable environment!",
   },
   {
-    name: "Aman Verma",
-    rating: 4.5,
-    text: "Great equipment and solid personal training. Lost 8 kg so far. Only wish the evening batch had more cardio machines.",
-  },
-  {
-    name: "Priya Nair",
+    name: "Sunil Shashi",
     rating: 5,
-    text: "Clean washrooms, good music, and trainers who push you without ego. The yoga sessions fixed my back pain completely.",
-  },
-  {
-    name: "Gurpreet Singh",
-    rating: 5,
-    text: "Training here for 2 years. Gained 6 kg of lean muscle with their muscle-building program. Worth every rupee.",
-  },
-  {
-    name: "Neha Gupta",
-    rating: 4.5,
-    text: "Joined for fat loss and the results speak — down 2 sizes in 3 months. Diet plan is practical, not starvation.",
-  },
-  {
-    name: "Arjun Mehta",
-    rating: 5,
-    text: "Powerlifting coaching here is top class. My deadlift went from 100 to 160 kg in 6 months. Coaches know their science.",
-  },
-  {
-    name: "Kavya Reddy",
-    rating: 4,
-    text: "Nice atmosphere and helpful staff. Group Zumba classes are so much fun. Gets busy after 6 PM, so come early.",
-  },
-  {
-    name: "Vikram Joshi",
-    rating: 5,
-    text: "Yearly membership is a steal. Flexible timings, personal attention, and my trainer tracks progress every single month.",
+    text: "Wonderful experience at this place.",
   },
 ];
 
@@ -89,7 +59,7 @@ export default function Reviews() {
 
       {/* Page header */}
       <section className="relative overflow-hidden border-b border-white/10">
-        <div className="pointer-events-none absolute -left-32 top-0 h-[320px] w-[320px] rounded-full bg-[#feff00]/10 blur-[120px]" />
+        <div className="pointer-events-none absolute -left-32 top-0 h-[320px] w-[320px] rounded-none bg-[#feff00]/10 blur-[120px]" />
         <div data-aos="fade-up" className="relative mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:flex-row lg:items-end lg:justify-between lg:px-10">
           <div>
             <p className="text-xs font-bold tracking-widest text-[#feff00]">
@@ -99,18 +69,17 @@ export default function Reviews() {
               Loved By <span className="text-stroke">Members</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
-              Real transformations, real ratings — straight from our Google
-              reviews.
+              Real ratings — straight from our Justdial and Google reviews.
             </p>
           </div>
 
           {/* Aggregate badge */}
           <div className="flex shrink-0 items-center gap-4 rounded-none border border-white/10 bg-white/[0.03] px-6 py-4">
-            <span className="text-5xl font-black text-[#feff00]">4.5</span>
+            <span className="text-5xl font-black text-[#feff00]">4</span>
             <span>
-              <Stars rating={4.5} />
+              <Stars rating={4} />
               <span className="mt-1 block text-xs text-gray-400">
-                200+ Google reviews
+                4 out of 5 · member reviews
               </span>
             </span>
           </div>
@@ -139,7 +108,7 @@ export default function Reviews() {
                 &ldquo;{r.text}&rdquo;
               </p>
               <div className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#feff00]/15 text-sm font-black text-[#feff00]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-[#feff00]/15 text-sm font-black text-[#feff00]">
                   {r.name.charAt(0)}
                 </span>
                 <span className="text-sm font-bold">{r.name}</span>
@@ -154,7 +123,7 @@ export default function Reviews() {
         <div data-aos="fade-up" className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-12 text-center sm:px-8 lg:flex-row lg:justify-between lg:text-left">
           <div>
             <h2 className="text-2xl font-black uppercase sm:text-3xl">
-              Join 500+ happy members
+              Become our next success story
             </h2>
             <p className="mt-2 text-sm text-gray-400 sm:text-base">
               Your transformation could be the next 5-star story.

@@ -85,7 +85,7 @@ export default function Programs() {
             <button
               onClick={() => scroll("prev")}
               aria-label="Previous"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00]"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00]"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -94,7 +94,7 @@ export default function Programs() {
             <button
               onClick={() => scroll("next")}
               aria-label="Next"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00]"
+              className="flex h-10 w-10 items-center justify-center rounded-none border border-white/15 text-white transition hover:border-[#feff00] hover:text-[#feff00]"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -113,10 +113,10 @@ export default function Programs() {
               key={p.id}
               data-aos="fade-up"
               data-aos-delay={(i % 4) * 80}
-              className="group w-[78%] shrink-0 snap-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-[#feff00]/60 hover:bg-white/[0.05] sm:w-[46%] lg:w-auto"
+              className="group w-[78%] shrink-0 snap-center rounded-none border border-white/10 bg-white/[0.03] p-6 transition hover:border-[#feff00]/60 hover:bg-white/[0.05] sm:w-[46%] lg:w-auto"
             >
               <div className="flex items-start justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#feff00]/10 text-[#feff00]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-none bg-[#feff00]/10 text-[#feff00]">
                   <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8}>
                     {p.icon}
                   </svg>
@@ -143,7 +143,7 @@ export default function Programs() {
         <div data-aos="fade-up" className="mt-10 flex justify-center">
           <Link
             to="/programs"
-            className="inline-flex items-center gap-2 rounded-md bg-[#feff00] px-8 py-3.5 text-sm font-semibold text-black shadow-[0_0_30px_rgba(254,255,0,0.25)] transition hover:brightness-110 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-none bg-[#feff00] px-8 py-3.5 text-sm font-semibold text-black shadow-[0_0_30px_rgba(254,255,0,0.25)] transition hover:brightness-110 active:scale-95"
           >
             View All Programs
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2}>
