@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "postbuild": "node scripts/prerender-meta.mjs",
-    "deploy:cloudflare": "npm run build && wrangler pages deploy dist",
+    "deploy:cloudflare": "npm run build && wrangler deploy",
     "lint": "eslint .",
     "preview": "vite preview"
   },

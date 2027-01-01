@@ -3,8 +3,8 @@
 Marketing website for **Gymshala**, a gym at Shop No. 105, DDA Market, Block BG-6,
 Paschim Vihar, Delhi 110063 (phone +91 82878 71015, open Mon–Sat 6 AM–11 PM).
 
-React 19 + Vite 8 + Tailwind CSS 4, deployed as a static site on Cloudflare Pages
-(live at https://gymshala.pages.dev).
+React 19 + Vite 8 + Tailwind CSS 4, deployed as Cloudflare Workers Static
+Assets (live at https://gymshala.vn-nawal02.workers.dev).
 
 ## Develop
 
@@ -21,20 +21,25 @@ The dev server uses polling file-watching (`server.watch.usePolling` in
 ```bash
 npm run build              # vite build + postbuild prerender (see below)
 npm run preview            # preview the production build
-npm run deploy:cloudflare  # build + deploy to Cloudflare Pages (wrangler)
+npm run deploy:cloudflare  # build + deploy to Cloudflare (wrangler)
 ```
 
-Hosting is Cloudflare Pages (configured in `wrangler.toml`):
+Hosting is Cloudflare Workers Static Assets (configured in `wrangler.toml` —
+`[assets] directory = "./dist"`; deploy from this `frontend/` folder):
 
-- **Git integration:** connect the repo with root directory `frontend`,
-  build command `npm run build`, output directory `dist` (Node 22 via `.nvmrc`).
-- **CLI:** `npm run deploy:cloudflare` after `npx wrangler login`.
+- **CLI:** `npx wrangler login` once, then `npm run deploy:cloudflare`
+  (runs `wrangler deploy`). ⚠️ The assets directory **must** be `dist/` —
+  deploying the `frontend/` source folder instead serves raw JSX/source files
+  and the site will hang on the loading splash.
+- **Git integration (Workers Builds):** connect the repo with root directory
+  `frontend`, build command `npm run build`, deploy command `npx wrangler deploy`
+  (Node 22 via `.nvmrc`).
 
 Everything needed ships in `public/` (`_headers`, `robots.txt`, `sitemap.xml`,
 icons, OG image, manifest), so no extra dashboard configuration is required.
 Prerendered pages are flat files (`dist/about.html`, …) served at clean URLs
-(`/about`), and unknown URLs fall through to `dist/404.html`, which Cloudflare
-Pages serves natively with a 404 status.
+(`/about` via `html_handling = "drop-trailing-slash"`), and unknown URLs are served
+`dist/404.html` with a 404 status via `not_found_handling = "404-page"`.
 
 ### How SEO/prerendering works
 
@@ -45,8 +50,9 @@ Pages serves natively with a 404 status.
   metadata into static HTML per route (`dist/about.html`, etc.) plus a
   `dist/404.html`, so crawlers and social/link previews see correct per-page SEO
   even without running JavaScript. Unknown URLs are served `404.html` by
-  Cloudflare Pages with a real HTTP 404 status while still loading the app,
-  which renders the in-app NotFound page.
+  Cloudflare (Workers assets `not_found_handling = "404-page"`) with a real
+  HTTP 404 status while still loading the app, which renders the in-app
+  NotFound page.
 - The Training page FAQ schema is generated from `src/lib/training-data.js`
   (shared between the page accordion and the prerendered static HTML).
 

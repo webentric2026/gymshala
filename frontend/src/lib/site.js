@@ -1,6 +1,6 @@
 // Shared site / local-SEO constants for Gymshala, Paschim Vihar, Delhi.
 // Change SITE_URL in this one place if a custom domain is connected.
-export const SITE_URL = "https://gymshala.pages.dev";
+export const SITE_URL = "https://gymshala.vn-nawal02.workers.dev";
 export const SITE_NAME = "Gymshala";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.webp`;
 

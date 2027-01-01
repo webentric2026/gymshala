@@ -82,7 +82,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Gymshala, Paschim Vihar, Delhi" />
     <meta name="theme-color" content="#141414" />
-    <link rel="canonical" href="https://gymshala.pages.dev/" />
+    <link rel="canonical" href="https://gymshala.vn-nawal02.workers.dev/" />
 
     <!-- Local SEO (Paschim Vihar, Delhi) -->
     <meta name="geo.region" content="IN-DL" />
@@ -99,8 +99,8 @@
       property="og:description"
       content="Gymshala is a gym in Paschim Vihar, Delhi for strength training, cardio, yoga &amp; personal coaching with workout and diet plans. Open Mon–Sat 6 AM–11 PM."
     />
-    <meta property="og:url" content="https://gymshala.pages.dev/" />
-    <meta property="og:image" content="https://gymshala.pages.dev/og-image.webp" />
+    <meta property="og:url" content="https://gymshala.vn-nawal02.workers.dev/" />
+    <meta property="og:image" content="https://gymshala.vn-nawal02.workers.dev/og-image.webp" />
     <meta property="og:image:alt" content="Training floor at Gymshala gym in Paschim Vihar, Delhi" />
 
     <!--
@@ -119,21 +119,21 @@
       name="twitter:description"
       content="Gymshala is a gym in Paschim Vihar, Delhi for strength training, cardio, yoga &amp; personal coaching with workout and diet plans. Open Mon–Sat 6 AM–11 PM."
     />
-    <meta name="twitter:image" content="https://gymshala.pages.dev/og-image.webp" />
+    <meta name="twitter:image" content="https://gymshala.vn-nawal02.workers.dev/og-image.webp" />
 
     <!-- LocalBusiness structured data (replaced per-page by the Seo component) -->
     <script type="application/ld+json" data-seo-jsonld>
       {
         "@context": "https://schema.org",
         "@type": "ExerciseGym",
-        "@id": "https://gymshala.pages.dev/#gym",
+        "@id": "https://gymshala.vn-nawal02.workers.dev/#gym",
         "name": "Gymshala",
         "description": "Gym in Paschim Vihar, Delhi offering strength training, cardio, yoga, personal training, workout plans and diet plans with certified trainers.",
-        "url": "https://gymshala.pages.dev/",
+        "url": "https://gymshala.vn-nawal02.workers.dev/",
         "telephone": "+91 82878 71015",
         "priceRange": "₹₹",
-        "logo": "https://gymshala.pages.dev/logo.webp",
-        "image": "https://gymshala.pages.dev/og-image.webp",
+        "logo": "https://gymshala.vn-nawal02.workers.dev/logo.webp",
+        "image": "https://gymshala.vn-nawal02.workers.dev/og-image.webp",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Shop No. 105, First Floor, DDA Market, Block BG-6",
@@ -160,9 +160,22 @@
   </head>
   <body>
     <div id="splash" role="status" aria-label="Loading Gymshala">
-      <img src="/logo.webp" alt="Gymshala" width="150" />
+      <img src="/logo.webp" alt="Gymshala" width="150" onerror="this.style.display='none'" />
       <div class="splash-track" aria-hidden="true"><div class="splash-bar"></div></div>
     </div>
+    <script>
+      // Fail-safe: never trap the visitor on the splash if the app bundle
+      // fails to load. React normally removes the splash long before this.
+      window.setTimeout(function () {
+        var splash = document.getElementById("splash");
+        if (splash) {
+          splash.classList.add("splash-done");
+          window.setTimeout(function () {
+            splash.remove();
+          }, 500);
+        }
+      }, 4000);
+    </script>
     <noscript><style>#splash{display:none}</style></noscript>
     <div id="root"></div>
     <noscript>

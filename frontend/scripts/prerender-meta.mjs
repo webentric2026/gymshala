@@ -6,8 +6,8 @@
 //   dist/about.html                         dist/programs.html
 //   dist/training-and-workout.html          dist/gallery.html
 //   dist/reviews.html                       dist/contact.html
-//   dist/404.html                           (noindex; Cloudflare Pages
-//                                            serves it for unmatched routes)
+//   dist/404.html                           (noindex; Workers assets
+//                                            not_found_handling serves it)
 //
 // Route metadata/truth lives in src/lib/site.js (ROUTE_SEO) and
 // src/lib/training-data.js (FAQS) — this script imports both directly.

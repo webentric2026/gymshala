@@ -336,12 +336,12 @@ export default function Training() {
   const breadcrumbSchema = {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://gymshala.pages.dev/" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://gymshala.vn-nawal02.workers.dev/" },
       {
         "@type": "ListItem",
         position: 2,
         name: "Training & Workout Plans",
-        item: "https://gymshala.pages.dev/training-and-workout",
+        item: "https://gymshala.vn-nawal02.workers.dev/training-and-workout",
       },
     ],
   };
