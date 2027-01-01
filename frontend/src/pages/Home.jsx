@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import Seo from "../components/Seo";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
@@ -5,9 +6,13 @@ import Programs from "../components/Programs";
 import WhyChooseUs from "../components/WhyChooseUs";
 import MembershipPlans from "../components/MembershipPlans";
 import InteriorShowcase from "../components/InteriorShowcase";
-import GymInMotion from "../components/GymInMotion";
 import Gallery from "../components/Gallery";
 import Footer from "../components/Footer";
+import AOSOnMount from "../components/AOSOnMount";
+
+// Below-the-fold video section: loaded lazily so its posters/video
+// assets don't compete with the initial paint.
+const GymInMotion = lazy(() => import("../components/GymInMotion"));
 
 export default function Home() {
   return (
@@ -16,7 +21,11 @@ export default function Home() {
       <Navbar />
       <Hero />
       <InteriorShowcase />
-      <GymInMotion />
+      <Suspense fallback={null}>
+        <AOSOnMount>
+          <GymInMotion />
+        </AOSOnMount>
+      </Suspense>
       <Programs />
       <WhyChooseUs />
       <MembershipPlans />

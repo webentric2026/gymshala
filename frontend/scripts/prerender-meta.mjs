@@ -3,10 +3,11 @@
 // route is fully crawlable/shareable even without JavaScript execution.
 //
 //   dist/index.html                         (home, updated in place)
-//   dist/about/index.html                   dist/programs/index.html
-//   dist/training-and-workout/index.html    dist/gallery/index.html
-//   dist/reviews/index.html                 dist/contact/index.html
-//   dist/404.html                           (noindex; served by _redirects)
+//   dist/about.html                         dist/programs.html
+//   dist/training-and-workout.html          dist/gallery.html
+//   dist/reviews.html                       dist/contact.html
+//   dist/404.html                           (noindex; Cloudflare Pages
+//                                            serves it for unmatched routes)
 //
 // Route metadata/truth lives in src/lib/site.js (ROUTE_SEO) and
 // src/lib/training-data.js (FAQS) — this script imports both directly.
@@ -120,7 +121,9 @@ function render(routePath, meta, { noindex = false } = {}) {
 for (const [routePath, meta] of Object.entries(ROUTE_SEO)) {
   const html = render(routePath, meta);
   const outPath =
-    routePath === "/" ? path.join(distDir, "index.html") : path.join(distDir, routePath, "index.html");
+    routePath === "/"
+      ? path.join(distDir, "index.html")
+      : path.join(distDir, `${routePath.slice(1)}.html`);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, html);
   console.log(`[prerender] ${routePath} -> ${path.relative(distDir, outPath)}`);

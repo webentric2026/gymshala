@@ -8,6 +8,68 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- First-visit loading screen: inline CSS so it paints before any JS loads.
+         The app (App.jsx) fades it out once ready and remembers the visit for
+         this browser session (html.splash-seen hides it instantly). -->
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #141414;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        transition: opacity 0.45s ease;
+      }
+      #splash.splash-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      html.splash-seen #splash {
+        display: none;
+      }
+      #splash img {
+        width: 150px;
+        height: auto;
+      }
+      .splash-track {
+        width: 168px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+      .splash-bar {
+        height: 100%;
+        width: 40%;
+        background: #feff00;
+        animation: splash-slide 1.1s ease-in-out infinite;
+      }
+      @keyframes splash-slide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(280%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .splash-bar {
+          animation: none;
+          width: 100%;
+        }
+      }
+    </style>
+    <script>
+      try {
+        if (sessionStorage.getItem("gymshala-splash-seen") === "1") {
+          document.documentElement.classList.add("splash-seen");
+        }
+      } catch (e) {}
+    </script>
+
     <title>Best Gym in Paschim Vihar, Delhi | Gymshala</title>
     <meta
       name="description"
@@ -20,7 +82,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Gymshala, Paschim Vihar, Delhi" />
     <meta name="theme-color" content="#141414" />
-    <link rel="canonical" href="https://gymshala.netlify.app/" />
+    <link rel="canonical" href="https://gymshala.pages.dev/" />
 
     <!-- Local SEO (Paschim Vihar, Delhi) -->
     <meta name="geo.region" content="IN-DL" />
@@ -37,8 +99,8 @@
       property="og:description"
       content="Gymshala is a gym in Paschim Vihar, Delhi for strength training, cardio, yoga &amp; personal coaching with workout and diet plans. Open Mon–Sat 6 AM–11 PM."
     />
-    <meta property="og:url" content="https://gymshala.netlify.app/" />
-    <meta property="og:image" content="https://gymshala.netlify.app/og-image.webp" />
+    <meta property="og:url" content="https://gymshala.pages.dev/" />
+    <meta property="og:image" content="https://gymshala.pages.dev/og-image.webp" />
     <meta property="og:image:alt" content="Training floor at Gymshala gym in Paschim Vihar, Delhi" />
 
     <!--
@@ -57,21 +119,21 @@
       name="twitter:description"
       content="Gymshala is a gym in Paschim Vihar, Delhi for strength training, cardio, yoga &amp; personal coaching with workout and diet plans. Open Mon–Sat 6 AM–11 PM."
     />
-    <meta name="twitter:image" content="https://gymshala.netlify.app/og-image.webp" />
+    <meta name="twitter:image" content="https://gymshala.pages.dev/og-image.webp" />
 
     <!-- LocalBusiness structured data (replaced per-page by the Seo component) -->
     <script type="application/ld+json" data-seo-jsonld>
       {
         "@context": "https://schema.org",
         "@type": "ExerciseGym",
-        "@id": "https://gymshala.netlify.app/#gym",
+        "@id": "https://gymshala.pages.dev/#gym",
         "name": "Gymshala",
         "description": "Gym in Paschim Vihar, Delhi offering strength training, cardio, yoga, personal training, workout plans and diet plans with certified trainers.",
-        "url": "https://gymshala.netlify.app/",
+        "url": "https://gymshala.pages.dev/",
         "telephone": "+91 82878 71015",
         "priceRange": "₹₹",
-        "logo": "https://gymshala.netlify.app/logo.webp",
-        "image": "https://gymshala.netlify.app/og-image.webp",
+        "logo": "https://gymshala.pages.dev/logo.webp",
+        "image": "https://gymshala.pages.dev/og-image.webp",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Shop No. 105, First Floor, DDA Market, Block BG-6",
@@ -97,6 +159,11 @@
     </script>
   </head>
   <body>
+    <div id="splash" role="status" aria-label="Loading Gymshala">
+      <img src="/logo.webp" alt="Gymshala" width="150" />
+      <div class="splash-track" aria-hidden="true"><div class="splash-bar"></div></div>
+    </div>
+    <noscript><style>#splash{display:none}</style></noscript>
     <div id="root"></div>
     <noscript>
       <main>

@@ -60,6 +60,7 @@ export default function Hero() {
             alt="Athlete training at Gymshala gym in Paschim Vihar, Delhi"
             className="relative z-10 h-[260px] w-auto object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] sm:h-[320px] lg:h-[330px] xl:h-[370px] 2xl:h-[430px]"
             loading="eager"
+            fetchPriority="high"
           />
 
           {/* watermark */}

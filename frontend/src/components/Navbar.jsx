@@ -11,6 +11,19 @@ const links = [
   { label: "Reviews", to: "/reviews" },
 ];
 
+// Prefetch lazy route chunks on hover/focus so navigation feels instant.
+const pagePreloads = {
+  "/about": () => import("../pages/About"),
+  "/programs": () => import("../pages/Program"),
+  "/training-and-workout": () => import("../pages/Training"),
+  "/gallery": () => import("../pages/GalleryPage"),
+  "/reviews": () => import("../pages/Reviews"),
+  "/contact": () => import("../pages/Contact"),
+};
+const preloadPage = (to) => {
+  pagePreloads[to]?.();
+};
+
 const desktopLink = ({ isActive }) =>
   `relative py-1 text-[15px] font-medium transition ${isActive ? "text-[#feff00]" : "text-white/90 hover:text-[#feff00]"
   } ${isActive
@@ -118,7 +131,7 @@ export default function Navbar() {
             {links.map((link) => (
               <li key={link.label}>
                 {link.to ? (
-                  <NavLink to={link.to} end={link.to === "/"} className={desktopLink}>
+                  <NavLink to={link.to} end={link.to === "/"} className={desktopLink} onMouseEnter={() => preloadPage(link.to)} onFocus={() => preloadPage(link.to)}>
                     {link.label}
                   </NavLink>
                 ) : (
@@ -194,6 +207,8 @@ export default function Navbar() {
                     end={link.to === "/"}
                     tabIndex={open ? 0 : -1}
                     onClick={() => setOpen(false)}
+                    onMouseEnter={() => preloadPage(link.to)}
+                    onFocus={() => preloadPage(link.to)}
                     className={mobileLink}
                   >
                     {link.label}

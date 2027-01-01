@@ -3,8 +3,8 @@
 Marketing website for **Gymshala**, a gym at Shop No. 105, DDA Market, Block BG-6,
 Paschim Vihar, Delhi 110063 (phone +91 82878 71015, open Mon–Sat 6 AM–11 PM).
 
-React 19 + Vite 8 + Tailwind CSS 4, deployed as a static site on Netlify
-(live at https://gymshala.netlify.app).
+React 19 + Vite 8 + Tailwind CSS 4, deployed as a static site on Cloudflare Pages
+(live at https://gymshala.pages.dev).
 
 ## Develop
 
@@ -19,13 +19,22 @@ The dev server uses polling file-watching (`server.watch.usePolling` in
 ## Build & publish
 
 ```bash
-npm run build      # vite build + postbuild prerender (see below)
-npm run preview    # preview the production build
+npm run build              # vite build + postbuild prerender (see below)
+npm run preview            # preview the production build
+npm run deploy:cloudflare  # build + deploy to Cloudflare Pages (wrangler)
 ```
 
-Pushing to Netlify: build command `npm run build`, publish directory `dist`.
-Everything needed ships in `public/` (`_redirects`, `_headers`, `robots.txt`,
-`sitemap.xml`, icons, OG image), so no dashboard configuration is required.
+Hosting is Cloudflare Pages (configured in `wrangler.toml`):
+
+- **Git integration:** connect the repo with root directory `frontend`,
+  build command `npm run build`, output directory `dist` (Node 22 via `.nvmrc`).
+- **CLI:** `npm run deploy:cloudflare` after `npx wrangler login`.
+
+Everything needed ships in `public/` (`_headers`, `robots.txt`, `sitemap.xml`,
+icons, OG image, manifest), so no extra dashboard configuration is required.
+Prerendered pages are flat files (`dist/about.html`, …) served at clean URLs
+(`/about`), and unknown URLs fall through to `dist/404.html`, which Cloudflare
+Pages serves natively with a 404 status.
 
 ### How SEO/prerendering works
 
@@ -33,11 +42,11 @@ Everything needed ships in `public/` (`_redirects`, `_headers`, `robots.txt`,
   JSON-LD (`ExerciseGym` local-business schema on every page) are defined once in
   `src/lib/site.js` (`ROUTE_SEO`) and applied at runtime by `src/components/Seo.jsx`.
 - After `vite build`, `scripts/prerender-meta.mjs` (the `postbuild` hook) bakes that
-  metadata into static HTML per route (`dist/about/index.html`, etc.) plus a
+  metadata into static HTML per route (`dist/about.html`, etc.) plus a
   `dist/404.html`, so crawlers and social/link previews see correct per-page SEO
-  even without running JavaScript. Unknown URLs get a real HTTP 404 via
-  `public/_redirects` (`/* /404.html 404`) while still loading the app, which
-  renders the in-app NotFound page.
+  even without running JavaScript. Unknown URLs are served `404.html` by
+  Cloudflare Pages with a real HTTP 404 status while still loading the app,
+  which renders the in-app NotFound page.
 - The Training page FAQ schema is generated from `src/lib/training-data.js`
   (shared between the page accordion and the prerendered static HTML).
 
