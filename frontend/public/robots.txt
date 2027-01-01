@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gymshala.vn-nawal02.workers.dev/sitemap.xml
+Sitemap: https://gymshala.in/sitemap.xml

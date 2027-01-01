@@ -4,7 +4,8 @@ Marketing website for **Gymshala**, a gym at Shop No. 105, DDA Market, Block BG-
 Paschim Vihar, Delhi 110063 (phone +91 82878 71015, open Mon–Sat 6 AM–11 PM).
 
 React 19 + Vite 8 + Tailwind CSS 4, deployed as Cloudflare Workers Static
-Assets (live at https://gymshala.vn-nawal02.workers.dev).
+Assets (live at https://gymshala.in; the `*.workers.dev` address serves the
+same build and canonicalizes to the apex domain).
 
 ## Develop
 
@@ -56,14 +57,22 @@ Prerendered pages are flat files (`dist/about.html`, …) served at clean URLs
 - The Training page FAQ schema is generated from `src/lib/training-data.js`
   (shared between the page accordion and the prerendered static HTML).
 
-### Before connecting a custom domain
+### Custom domain (`gymshala.in`)
 
-1. Update `SITE_URL` in `src/lib/site.js` (single source for canonical/OG/schema URLs).
-2. Update the same domain in `index.html` (static fallback meta), `public/robots.txt`
-   and `public/sitemap.xml`.
-3. Add your Google Search Console verification tag and/or Google Analytics in
-   `index.html` (marked with a `Publishing checklist` comment).
-4. Rebuild and redeploy; submit `sitemap.xml` in Search Console.
+The apex domain is a Cloudflare zone with a Worker custom-domain route serving
+this app; `SITE_URL` in `src/lib/site.js` is `https://gymshala.in` (also
+mirrored in `index.html`, `public/robots.txt` and `public/sitemap.xml` — update
+all four together if the domain ever changes, then rebuild + redeploy).
+
+Two one-time dashboard settings keep a single canonical host:
+
+1. **SSL/TLS → Edge Certificates:** turn **Always Use HTTPS** ON (301 http→https).
+2. **Rules → Redirect Rules:** redirect `www.gymshala.in/*` → `https://gymshala.in/$1`
+   with **301 Permanent** (apex is canonical; `www` and `*.workers.dev` duplicates
+   consolidate to it via the canonical tags).
+
+Add your Google Search Console verification tag and/or Google Analytics in
+`index.html` (marked with a `Publishing checklist` comment).
 
 ## Google Search Console (per-page readiness)
 
@@ -72,15 +81,17 @@ unique title/description, canonical + `hreflang` tags, JSON-LD, and a matching
 entry in `sitemap.xml`). After deploying:
 
 1. **Add the property:** [Google Search Console](https://search.google.com/search-console)
-   → Add property → **URL prefix** → `https://gymshala.vn-nawal02.workers.dev`
-   (use your custom domain here if you connect one later).
-2. **Verify ownership** (DNS TXT is *not* available on a `workers.dev`
-   subdomain — it's not your zone), pick one:
+   → Add property → **Domain** → `gymshala.in` (covers apex + www), or URL prefix
+   `https://gymshala.in` if you prefer a single host.
+2. **Verify ownership**, pick one:
+   - **DNS TXT (Domain properties only):** add the TXT record Google shows in
+     your Cloudflare DNS for `gymshala.in`, then Verify. (Not available on the
+     `*.workers.dev` subdomain — it's not your zone.)
    - **HTML tag:** paste the `content="…"` code into the
      `google-site-verification` meta tag in `index.html` (marked with a
      "Publishing checklist" comment), rebuild + redeploy, then Verify.
    - **HTML file:** download the `googleXXXX.html` file into `frontend/public/`,
-     rebuild + redeploy, confirm `https://<host>/googleXXXX.html` loads, then Verify.
+     rebuild + redeploy, confirm `https://gymshala.in/googleXXXX.html` loads, then Verify.
 3. **Submit the sitemap:** Sitemaps report → enter `sitemap.xml` → Submit.
    (Cloudflare indexation: `robots.txt` also advertises it.)
 4. **Inspect each URL** (URL Inspection → Test Live URL → Request Indexing):
