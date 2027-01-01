@@ -65,6 +65,32 @@ Prerendered pages are flat files (`dist/about.html`, …) served at clean URLs
    `index.html` (marked with a `Publishing checklist` comment).
 4. Rebuild and redeploy; submit `sitemap.xml` in Search Console.
 
+## Google Search Console (per-page readiness)
+
+Every route is indexable and self-canonical (`index, follow` robots meta,
+unique title/description, canonical + `hreflang` tags, JSON-LD, and a matching
+entry in `sitemap.xml`). After deploying:
+
+1. **Add the property:** [Google Search Console](https://search.google.com/search-console)
+   → Add property → **URL prefix** → `https://gymshala.vn-nawal02.workers.dev`
+   (use your custom domain here if you connect one later).
+2. **Verify ownership** (DNS TXT is *not* available on a `workers.dev`
+   subdomain — it's not your zone), pick one:
+   - **HTML tag:** paste the `content="…"` code into the
+     `google-site-verification` meta tag in `index.html` (marked with a
+     "Publishing checklist" comment), rebuild + redeploy, then Verify.
+   - **HTML file:** download the `googleXXXX.html` file into `frontend/public/`,
+     rebuild + redeploy, confirm `https://<host>/googleXXXX.html` loads, then Verify.
+3. **Submit the sitemap:** Sitemaps report → enter `sitemap.xml` → Submit.
+   (Cloudflare indexation: `robots.txt` also advertises it.)
+4. **Inspect each URL** (URL Inspection → Test Live URL → Request Indexing):
+   `/`, `/about`, `/programs`, `/training-and-workout`, `/gallery`,
+   `/reviews`, `/contact`. Check the "Page is indexable" / canonical verdicts —
+   the Google-declared canonical should match the page's self-canonical above.
+5. Optional: validate rich results with the Rich Results Test (FAQ on
+   `/training-and-workout`, breadcrumbs + local business on every page), and
+   import the property into Bing Webmaster Tools.
+
 ## Pages
 
 | Route | Page |

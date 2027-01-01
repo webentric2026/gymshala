@@ -80,6 +80,36 @@ export const ROUTE_SEO = {
   },
 };
 
+const BREADCRUMB_LABELS = {
+  about: "About",
+  programs: "Programs",
+  "training-and-workout": "Training & Workout Plans",
+  gallery: "Gallery",
+  reviews: "Reviews",
+  contact: "Contact",
+};
+
+/** BreadcrumbList structured data for subpages (null for home / 404). */
+export function breadcrumbSchemaFor(path) {
+  if (!path || path === "/" || path === "/404") return null;
+  const segments = path.split("/").filter(Boolean);
+  if (segments.length === 0) return null;
+  const items = [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+  ];
+  let acc = "";
+  segments.forEach((seg, i) => {
+    acc += `/${seg}`;
+    items.push({
+      "@type": "ListItem",
+      position: i + 2,
+      name: BREADCRUMB_LABELS[seg] || seg,
+      item: `${SITE_URL}${acc}`,
+    });
+  });
+  return { "@type": "BreadcrumbList", itemListElement: items };
+}
+
 export function websiteSchema() {
   return {
     "@context": "https://schema.org",

@@ -6,6 +6,7 @@ import {
   ROUTE_SEO,
   localBusinessSchema,
   websiteSchema,
+  breadcrumbSchemaFor,
 } from "../lib/site";
 
 function setMeta(attr, key, content) {
@@ -24,6 +25,17 @@ function setCanonical(href) {
   if (!el) {
     el = document.createElement("link");
     el.setAttribute("rel", "canonical");
+    document.head.appendChild(el);
+  }
+  el.setAttribute("href", href);
+}
+
+function setAlternate(hreflang, href) {
+  let el = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+  if (!el) {
+    el = document.createElement("link");
+    el.setAttribute("rel", "alternate");
+    el.setAttribute("hreflang", hreflang);
     document.head.appendChild(el);
   }
   el.setAttribute("href", href);
@@ -62,17 +74,32 @@ export default function Seo({
     setMeta("property", "og:description", effDescription);
     setMeta("property", "og:url", url);
     setMeta("property", "og:image", image);
+    setMeta("property", "og:image:type", "image/webp");
+    setMeta("property", "og:image:width", "1200");
+    setMeta("property", "og:image:height", "630");
+    setMeta("property", "og:image:alt", "Gymshala gym training floor in Paschim Vihar, Delhi");
     setMeta("property", "og:locale", "en_IN");
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", effTitle);
     setMeta("name", "twitter:description", effDescription);
     setMeta("name", "twitter:image", image);
-    if (!robots.includes("noindex")) setCanonical(url);
+    if (!robots.includes("noindex")) {
+      setCanonical(url);
+      // Single-language/-region site: self-referencing hreflang + x-default.
+      setAlternate("en-IN", url);
+      setAlternate("x-default", url);
+    }
 
     // Replace static/dynamic JSON-LD with this page's graph.
     document.querySelectorAll("script[data-seo-jsonld]").forEach((s) => s.remove());
     const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-    const graph = [localBusinessSchema(), websiteSchema(), ...extra].map((s) => {
+    const crumbs = breadcrumbSchemaFor(path);
+    const graph = [
+      localBusinessSchema(),
+      websiteSchema(),
+      ...(crumbs ? [crumbs] : []),
+      ...extra,
+    ].map((s) => {
       const copy = { ...s };
       delete copy["@context"];
       return copy;

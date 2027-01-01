@@ -21,6 +21,7 @@ import {
   ROUTE_SEO,
   localBusinessSchema,
   websiteSchema,
+  breadcrumbSchemaFor,
 } from "../src/lib/site.js";
 import { FAQS } from "../src/lib/training-data.js";
 
@@ -57,6 +58,16 @@ function removeCanonical(html) {
   return html.replace(/\s*<link[^>]*rel="canonical"[^>]*>/, "");
 }
 
+function setAlternate(html, hreflang, href) {
+  const re = new RegExp(`(<link[^>]*hreflang="${hreflang}"[^>]*?href=")[^"]*(")`);
+  if (!re.test(html)) throw new Error(`prerender: hreflang="${hreflang}" link not found in template`);
+  return html.replace(re, (_m, pre, post) => `${pre}${esc(href)}${post}`);
+}
+
+function removeAlternates(html) {
+  return html.replace(/\s*<link[^>]*rel="alternate"[^>]*>/g, "");
+}
+
 function setJsonLd(html, entries) {
   const graph = entries.map((s) => {
     const copy = { ...s };
@@ -84,18 +95,6 @@ function extraSchemas(routePath) {
         acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Training & Workout Plans",
-          item: `${SITE_URL}/training-and-workout`,
-        },
-      ],
-    },
   ];
 }
 
@@ -110,11 +109,28 @@ function render(routePath, meta, { noindex = false } = {}) {
   html = setMeta(html, "property", "og:description", meta.description);
   html = setMeta(html, "property", "og:url", url);
   html = setMeta(html, "property", "og:image", DEFAULT_OG_IMAGE);
+  html = setMeta(html, "property", "og:image:type", "image/webp");
+  html = setMeta(html, "property", "og:image:width", "1200");
+  html = setMeta(html, "property", "og:image:height", "630");
+  html = setMeta(html, "property", "og:image:alt", "Gymshala gym training floor in Paschim Vihar, Delhi");
   html = setMeta(html, "name", "twitter:title", meta.title);
   html = setMeta(html, "name", "twitter:description", meta.description);
   html = setMeta(html, "name", "twitter:image", DEFAULT_OG_IMAGE);
-  html = noindex ? removeCanonical(html) : setCanonical(html, url);
-  html = setJsonLd(html, [localBusinessSchema(), websiteSchema(), ...extraSchemas(routePath)]);
+  if (noindex) {
+    html = removeCanonical(html);
+    html = removeAlternates(html);
+  } else {
+    html = setCanonical(html, url);
+    html = setAlternate(html, "en-IN", url);
+    html = setAlternate(html, "x-default", url);
+  }
+  const crumbs = breadcrumbSchemaFor(routePath);
+  html = setJsonLd(html, [
+    localBusinessSchema(),
+    websiteSchema(),
+    ...(crumbs ? [crumbs] : []),
+    ...extraSchemas(routePath),
+  ]);
   return html;
 }
 
