@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
+import Seo from "../components/Seo";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import about from "../assets/imgs/gym-6.jpeg";
+import about from "../assets/imgs/barbell-benches-training-floor.webp";
+import boxing from "../assets/imgs/boxing-punchbag-training.webp";
+import yogaClass from "../assets/imgs/women-yoga-warrior-pose.webp";
+import kidsFitnessVideo from "../assets/vids/kids-fitness-class.mp4";
+import kidsFitnessPoster from "../assets/vids/kids-fitness-class-poster.webp";
 
 const values = [
   {
@@ -41,7 +46,8 @@ const values = [
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-[#060606] font-sans text-white antialiased">
+    <main className="min-h-screen bg-[#141414] font-sans text-white antialiased">
+      <Seo path="/about" />
       <Navbar />
 
       {/* Page header */}
@@ -53,6 +59,7 @@ export default function About() {
           </p>
           <h1 className="mt-3 max-w-2xl text-4xl font-black uppercase leading-[1.02] sm:text-5xl">
             More Than Just <span className="text-stroke">A Gym</span>
+            <span className="sr-only"> in Paschim Vihar, Delhi</span>
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
             For 10+ years, Gymshala has helped Paschim Vihar get stronger — with
@@ -83,8 +90,11 @@ export default function About() {
           </p>
           <p className="mt-3 text-sm leading-relaxed text-gray-300 sm:text-[15px]">
             Every member gets a structured plan, regular assessments and a
-            coach who knows their name. That is why our members stay — and
-            why they bring their friends.
+            coach who knows their name. See our{" "}
+            <Link to="/training-and-workout" className="font-semibold text-[#feff00] underline-offset-4 transition hover:underline">
+              workout and diet plans
+            </Link>{" "}
+            — that is why our members stay, and why they bring their friends.
           </p>
           <ul className="mt-6 flex flex-col gap-3">
             {["10+ years of coaching experience", "Certified trainers in every batch", "4-star rating from members", "No supplement sales pressure — just honest training"].map(
@@ -100,6 +110,50 @@ export default function About() {
               )
             )}
           </ul>
+        </div>
+      </section>
+
+      {/* Real floor, real classes */}
+      <section data-aos="fade-up" className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-5 pb-12 sm:px-8 sm:pb-16 lg:px-10">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:gap-5">
+            <figure className="relative overflow-hidden rounded-none border border-white/10">
+              <img
+                src={boxing}
+                alt="Member boxing training on a heavy punchbag with a coach"
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover sm:aspect-[3/4]"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-10 text-xs font-bold uppercase tracking-widest">
+                Boxing Training
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-none border border-white/10">
+              <img
+                src={yogaClass}
+                alt="Women's yoga class holding warrior pose"
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover sm:aspect-[3/4]"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-10 text-xs font-bold uppercase tracking-widest">
+                Yoga Batches
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-none border border-white/10 bg-[#141414]">
+              <video
+                src={kidsFitnessVideo}
+                poster={kidsFitnessPoster}
+                preload="none"
+                controls
+                playsInline
+                aria-label="Kids fitness class at Gymshala"
+                className="aspect-[4/3] w-full object-cover sm:aspect-[3/4]"
+              />
+              <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-10 text-xs font-bold uppercase tracking-widest">
+                Kids Fitness
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 

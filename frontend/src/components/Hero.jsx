@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import hero from "../assets/imgs/hero.png";
+import hero from "../assets/imgs/hero-athlete.webp";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#060606] text-white">
+    <section className="relative overflow-hidden bg-[#141414] text-white">
       {/* ambient glows */}
       <div className="pointer-events-none absolute -left-40 top-0 h-[480px] w-[480px] rounded-none bg-[#feff00]/10 blur-[140px]" />
       <div className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-none bg-[#feff00]/10 blur-[140px]" />
@@ -22,6 +22,7 @@ export default function Hero() {
             <span className="mt-1 block text-4xl sm:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl">
               Body Shape
             </span>
+            <span className="sr-only">at Gymshala, the best gym in Paschim Vihar, Delhi</span>
           </h1>
 
           <p data-aos="fade-up" data-aos-delay="160" className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-gray-300 sm:mx-0 sm:text-[15px]">
@@ -50,13 +51,13 @@ export default function Hero() {
           />
           <div
             aria-hidden
-            className="absolute h-[150px] w-[150px] rounded-full bg-black sm:h-[190px] sm:w-[190px] lg:h-[205px] lg:w-[205px] xl:h-[230px] xl:w-[230px] 2xl:h-[270px] 2xl:w-[270px]"
+            className="absolute h-[150px] w-[150px] rounded-full bg-[#141414] sm:h-[190px] sm:w-[190px] lg:h-[205px] lg:w-[205px] xl:h-[230px] xl:w-[230px] 2xl:h-[270px] 2xl:w-[270px]"
           />
 
           {/* athlete image */}
           <img
             src={hero}
-            alt="Fitness athlete"
+            alt="Athlete training at Gymshala gym in Paschim Vihar, Delhi"
             className="relative z-10 h-[260px] w-auto object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] sm:h-[320px] lg:h-[330px] xl:h-[370px] 2xl:h-[430px]"
             loading="eager"
           />

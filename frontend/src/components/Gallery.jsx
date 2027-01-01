@@ -1,42 +1,42 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import g1 from "../assets/imgs/g1.jpeg";
-import g2 from "../assets/imgs/g2.jpeg";
-import g3 from "../assets/imgs/g3.jpeg";
-import g4 from "../assets/imgs/g15.jpeg";
-import g5 from "../assets/imgs/g14.jpeg";
-import g6 from "../assets/imgs/g17.jpeg";
+import g1 from "../assets/imgs/physique-arm-flex-selfie.webp";
+import g2 from "../assets/imgs/weighted-chest-dips.webp";
+import g3 from "../assets/imgs/boxing-punchbag-training.webp";
+import g4 from "../assets/imgs/women-yoga-warrior-class.webp";
+import g5 from "../assets/imgs/kids-yoga-tree-pose-class.webp";
+import g6 from "../assets/imgs/member-physique-with-coach.webp";
 
 const photos = [
   {
     src: g1,
-    alt: "Gym strength training floor",
-    label: "Strength Zone",
+    alt: "Muscular member flexing bicep in a mirror selfie",
+    label: "Physique",
   },
   {
     src: g2,
-    alt: "Athlete training in dark gym",
-    label: "Functional Area",
+    alt: "Athlete doing weighted chest dips",
+    label: "Strength",
   },
   {
     src: g3,
-    alt: "Member lifting dumbbells",
-    label: "Free Weights",
+    alt: "Member boxing training on a heavy punchbag with a coach holding it",
+    label: "Boxing",
   },
   {
     src: g4,
-    alt: "Woman doing fitness workout",
-    label: "Group Classes",
+    alt: "Women's yoga class holding warrior pose on mats",
+    label: "Yoga Class",
   },
   {
     src: g5,
-    alt: "Personal training session",
-    label: "Personal Training",
+    alt: "Kids yoga class practising tree pose on mats",
+    label: "Kids Yoga",
   },
   {
     src: g6,
-    alt: "Woman working out on gym machine",
-    label: "Cardio Zone",
+    alt: "Member showing physique progress with his coach",
+    label: "Transformation",
   },
 ];
 
@@ -71,7 +71,7 @@ export default function Gallery() {
   };
 
   return (
-    <section className="relative bg-[#060606] py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative bg-[#141414] py-16 text-white sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Header */}
         <div data-aos="fade-up" className="flex items-end justify-between gap-6">

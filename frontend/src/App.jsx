@@ -4,9 +4,11 @@ import AOS from "aos";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Program from "./pages/Program";
+import Training from "./pages/Training";
 import GalleryPage from "./pages/GalleryPage";
 import Reviews from "./pages/Reviews";
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 import FloatingActions from "./components/FloatingActions";
 
 function ScrollToTop() {
@@ -26,10 +28,11 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/programs" element={<Program />} />
+        <Route path="/training-and-workout" element={<Training />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/reviews" element={<Reviews />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<Home />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <FloatingActions />
     </BrowserRouter>

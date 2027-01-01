@@ -10,4 +10,12 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  server: {
+    // Windows: native fs.watch crashed with EBUSY on locked asset files.
+    // Polling avoids fs.watch entirely; fine for this project's size.
+    watch: {
+      usePolling: true,
+      interval: 300,
+    },
+  },
 })

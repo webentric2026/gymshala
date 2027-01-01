@@ -1,6 +1,16 @@
 import { Link } from "react-router-dom";
+import Seo from "../components/Seo";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import memberFlex from "../assets/imgs/physique-arm-flex-selfie.webp";
+import memberCoach from "../assets/imgs/member-physique-with-coach.webp";
+import yogaMember from "../assets/imgs/women-yoga-warrior-class.webp";
+
+const memberPhotos = [
+  { src: memberFlex, alt: "Member flexing his bicep in a mirror selfie", label: "Real Members" },
+  { src: memberCoach, alt: "Member showing physique progress with his coach", label: "Coached Progress" },
+  { src: yogaMember, alt: "Women's yoga class holding warrior pose", label: "Group Classes" },
+];
 
 const reviews = [
   {
@@ -54,7 +64,8 @@ function Stars({ rating }) {
 
 export default function Reviews() {
   return (
-    <main className="min-h-screen bg-[#060606] font-sans text-white antialiased">
+    <main className="min-h-screen bg-[#141414] font-sans text-white antialiased">
+      <Seo path="/reviews" />
       <Navbar />
 
       {/* Page header */}
@@ -67,6 +78,7 @@ export default function Reviews() {
             </p>
             <h1 className="mt-3 max-w-2xl text-4xl font-black uppercase leading-[1.02] sm:text-5xl">
               Loved By <span className="text-stroke">Members</span>
+              <span className="sr-only"> in Paschim Vihar, Delhi</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
               Real ratings — straight from our Justdial and Google reviews.
@@ -115,6 +127,36 @@ export default function Reviews() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Member photos */}
+      <section data-aos="fade-up" className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:px-10">
+          <p className="text-xs font-bold tracking-widest text-[#feff00]">
+            FROM THE FLOOR
+          </p>
+          <h2 className="mt-3 text-2xl font-black uppercase sm:text-3xl">
+            Real members. <span className="text-stroke">Real results.</span>
+          </h2>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:gap-5">
+            {memberPhotos.map((p) => (
+              <figure
+                key={p.src}
+                className="group relative overflow-hidden rounded-none border border-white/10 bg-[#141414]"
+              >
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105 sm:aspect-[3/4]"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-10 text-xs font-bold uppercase tracking-widest text-white">
+                  {p.label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 

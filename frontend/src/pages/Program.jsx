@@ -1,11 +1,22 @@
 import { Link } from "react-router-dom";
+import Seo from "../components/Seo";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import strengthImg from "../assets/vids/dumbbell-curl-coaching-poster.webp";
+import cardioImg from "../assets/vids/couple-spin-bike-poster.webp";
+import muscleImg from "../assets/imgs/muscular-athlete-abs.webp";
+import yogaImg from "../assets/imgs/women-yoga-warrior-pose.webp";
+import personalImg from "../assets/imgs/member-physique-with-coach.webp";
+import groupImg from "../assets/vids/group-fitness-class-poster.webp";
+import powerImg from "../assets/vids/barbell-squat-training-poster.webp";
+import nutritionImg from "../assets/imgs/diet-plan.webp";
 
 const allPrograms = [
   {
     id: "01",
     title: "Strength Training",
+    img: strengthImg,
+    alt: "Member doing coach-led dumbbell curls",
     desc: "Barbells, dumbbells and progressive overload to build raw, lasting power.",
     meta: "All levels · 60 min",
     icon: (
@@ -20,6 +31,8 @@ const allPrograms = [
   {
     id: "02",
     title: "Fat Loss & Cardio",
+    img: cardioImg,
+    alt: "Couple training on spin bikes",
     desc: "HIIT, treadmill, cycling and circuits engineered to burn calories fast.",
     meta: "All levels · 45 min",
     icon: (
@@ -34,6 +47,8 @@ const allPrograms = [
   {
     id: "03",
     title: "Muscle Building",
+    img: muscleImg,
+    alt: "Muscular athlete showing defined abs",
     desc: "Hypertrophy-focused splits to sculpt chest, back, arms and legs.",
     meta: "Intermediate · 75 min",
     icon: (
@@ -48,6 +63,8 @@ const allPrograms = [
   {
     id: "04",
     title: "Yoga & Mobility",
+    img: yogaImg,
+    alt: "Women holding warrior pose in yoga class",
     desc: "Guided flexibility, posture correction and recovery sessions.",
     meta: "All levels · 60 min",
     icon: (
@@ -62,6 +79,8 @@ const allPrograms = [
   {
     id: "05",
     title: "Personal Training",
+    img: personalImg,
+    alt: "Member posing with personal coach after progress",
     desc: "1-on-1 coaching with a fully custom workout and diet roadmap.",
     meta: "All levels · 60 min",
     icon: (
@@ -76,6 +95,8 @@ const allPrograms = [
   {
     id: "06",
     title: "Group Classes",
+    img: groupImg,
+    alt: "Group fitness class training on mats",
     desc: "High-energy Zumba, Bhangra fitness and bootcamp batches.",
     meta: "All levels · 45 min",
     icon: (
@@ -90,6 +111,8 @@ const allPrograms = [
   {
     id: "07",
     title: "Powerlifting",
+    img: powerImg,
+    alt: "Barbell squat with spotter in powerlifting training",
     desc: "Squat, bench and deadlift technique coaching for serious lifters.",
     meta: "Advanced · 90 min",
     icon: (
@@ -104,6 +127,8 @@ const allPrograms = [
   {
     id: "08",
     title: "Nutrition Coaching",
+    img: nutritionImg,
+    alt: "Healthy balanced diet plan meal",
     desc: "Personal diet charts with monthly reviews and habit tracking.",
     meta: "All levels · 1-on-1",
     icon: (
@@ -124,7 +149,8 @@ const batches = [
 
 export default function Program() {
   return (
-    <main className="min-h-screen bg-[#060606] font-sans text-white antialiased">
+    <main className="min-h-screen bg-[#141414] font-sans text-white antialiased">
+      <Seo path="/programs" />
       <Navbar />
 
       {/* Page header */}
@@ -136,6 +162,7 @@ export default function Program() {
           </p>
           <h1 className="mt-3 max-w-2xl text-4xl font-black uppercase leading-[1.02] sm:text-5xl">
             Train <span className="text-stroke">Your Way</span>
+            <span className="sr-only"> at Gymshala gym, Paschim Vihar, Delhi</span>
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
             Eight focused programs for every goal — fat loss, muscle gain,
@@ -158,6 +185,12 @@ export default function Program() {
                   : "border-white/10 bg-white/[0.03] text-white hover:border-[#feff00]/60 hover:bg-white/[0.05]"
               }`}
             >
+              <img
+                src={p.img}
+                alt={p.alt}
+                loading="lazy"
+                className={`mb-5 aspect-[16/9] w-full rounded-none object-cover ${p.highlight ? "border border-black/20" : "border border-white/10"}`}
+              />
               <div className="flex items-start justify-between">
                 <span
                   className={`flex h-12 w-12 items-center justify-center rounded-none ${
@@ -195,6 +228,27 @@ export default function Program() {
               </p>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Workout & diet plans strip */}
+      <section className="border-t border-white/10">
+        <div data-aos="fade-up" className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-5 py-10 text-center sm:px-8 lg:flex-row lg:justify-between lg:text-left lg:px-10">
+          <div>
+            <h2 className="text-2xl font-black uppercase sm:text-3xl">
+              Want the full <span className="text-[#feff00]">workout + diet plan?</span>
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-gray-400 sm:text-base">
+              See ready-to-follow training plans and veg/non-veg diet charts for every
+              goal — or get yours personalised free at Gymshala, Paschim Vihar.
+            </p>
+          </div>
+          <Link
+            to="/training-and-workout"
+            className="shrink-0 rounded-none bg-[#feff00] px-6 py-3 text-sm font-bold text-black transition hover:brightness-110 active:scale-95"
+          >
+            View Training Plans
+          </Link>
         </div>
       </section>
 

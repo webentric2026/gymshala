@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import gym1 from "../assets/imgs/gym-1.jpeg";
-import gym2 from "../assets/imgs/gym-2.jpeg";
-import gym3 from "../assets/imgs/gym-3.jpeg";
-import gym4 from "../assets/imgs/cardio.jpeg";
-import gym5 from "../assets/imgs/gym-4.jpeg";
+import gym1 from "../assets/imgs/gym-floor-benches.webp";
+import gym2 from "../assets/imgs/bench-press-barbells.webp";
+import gym3 from "../assets/imgs/dumbbell-rack-cable-machine.webp";
+import gym4 from "../assets/imgs/cardio-step-studio.webp";
+import gym5 from "../assets/imgs/dumbbell-rack-mirror-wall.webp";
 
 /*
  * InteriorShowcase — "Step Inside"
@@ -90,7 +90,7 @@ export default function InteriorShowcase() {
   const item = open ? MEDIA[viewer] : null;
 
   return (
-    <section className="relative overflow-hidden bg-[#060606] py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-[#141414] py-16 text-white sm:py-20 lg:py-24">
       {/* faint watermark */}
       <span
         aria-hidden
@@ -279,7 +279,7 @@ export default function InteriorShowcase() {
       {/* Lightbox */}
       {open && item && (
         <div
-          className="fixed inset-0 z-[70] flex flex-col bg-black/95 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex flex-col bg-[#141414]/95 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={`Viewer: ${item.alt}`}

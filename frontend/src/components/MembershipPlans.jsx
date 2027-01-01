@@ -56,7 +56,7 @@ const yearlyFeatures = [
 
 export default function MembershipPlans() {
   return (
-    <section className="relative overflow-hidden bg-[#060606] py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-[#141414] py-16 text-white sm:py-20 lg:py-24">
       {/* ambient glow */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-none bg-[#feff00]/[0.06] blur-[140px]" />
 
@@ -88,7 +88,7 @@ export default function MembershipPlans() {
                 }`}
             >
               {p.highlight && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black px-4 py-1.5 text-[10px] font-black uppercase tracking-widest text-[#feff00]">
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#141414] px-4 py-1.5 text-[10px] font-black uppercase tracking-widest text-[#feff00]">
                   {p.badge}
                 </span>
               )}
@@ -148,7 +148,7 @@ export default function MembershipPlans() {
               <Link
                 to="/contact"
                 className={`mt-8 block rounded-none px-6 py-3.5 text-center text-sm font-bold transition active:scale-95 ${p.highlight
-                  ? "bg-black text-[#feff00] hover:bg-[#1a1a1a]"
+                  ? "bg-[#141414] text-[#feff00] hover:bg-[#1a1a1a]"
                   : "border border-white/20 text-white hover:border-[#feff00] hover:bg-[#feff00] hover:text-black"
                   }`}
               >

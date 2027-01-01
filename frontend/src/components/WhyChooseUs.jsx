@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import trainer from "../assets/imgs/g10.jpeg";
-import equipment from "../assets/imgs/gym-2.jpeg";
-import diet_plan from "../assets/imgs/diet-plan.png";
+import trainer from "../assets/imgs/weighted-chest-dips.webp";
+import equipment from "../assets/imgs/bench-press-barbells.webp";
+import diet_plan from "../assets/imgs/diet-plan.webp";
+import morning_class from "../assets/imgs/women-group-stretching-class.webp";
 
 const cards = [
   {
@@ -48,8 +49,8 @@ const cards = [
     tagSuffix: "6 DAYS",
     title: "Flexible Timings",
     desc: "Morning-to-night batches, open 6 days a week.",
-    img: "https://images.unsplash.com/photo-1693214674451-2111f7690877?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    alt: "Athlete training in a dark gym",
+    img: morning_class,
+    alt: "Morning group stretching class at Gymshala",
     highlight: false,
   },
 ];
@@ -79,7 +80,7 @@ export default function WhyChooseUs() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#060606] py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-[#141414] py-16 text-white sm:py-20 lg:py-24">
       {/* watermark backdrop */}
       <span
         aria-hidden

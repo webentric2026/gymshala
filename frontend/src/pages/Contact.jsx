@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import Seo from "../components/Seo";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import receptionImg from "../assets/imgs/reception-desk-lockers.webp";
+import floorImg from "../assets/imgs/gym-floor-benches.webp";
 
 const PHONE = "+91 82878 71015";
 const PHONE_HREF = "tel:+918287871015";
@@ -37,11 +40,12 @@ function Arrow() {
 
 export default function Contact() {
   return (
-    <main className="min-h-screen bg-[#060606] font-sans text-white antialiased">
+    <main className="min-h-screen bg-[#141414] font-sans text-white antialiased">
+      <Seo path="/contact" />
       <Navbar />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#0b0b0b]">
+      <section className="relative overflow-hidden bg-[#141414]">
         <div className="pointer-events-none absolute -left-32 top-0 h-[320px] w-[320px] rounded-none bg-[#feff00]/10 blur-[120px]" />
         <div data-aos="fade-up" className="relative mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8 sm:pb-28 sm:pt-16 lg:px-10">
           <p className="text-xs font-bold tracking-[0.2em] text-[#feff00]">
@@ -49,6 +53,7 @@ export default function Contact() {
           </p>
           <h1 className="mt-4 max-w-2xl text-4xl font-black leading-[1.05] sm:text-5xl lg:text-6xl">
             Let&apos;s talk fitness
+            <span className="sr-only"> — contact Gymshala gym, Paschim Vihar, Delhi</span>
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
             Whether you&apos;re starting your first workout or chasing a full
@@ -200,6 +205,30 @@ export default function Contact() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M9 7h8v8" />
             </svg>
           </a>
+        </div>
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <figure className="relative overflow-hidden rounded-none border border-white/10 bg-[#141414]">
+            <img
+              src={floorImg}
+              alt="Gymshala training floor with benches and weights"
+              loading="lazy"
+              className="aspect-[16/9] w-full object-cover"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-10 text-xs font-bold uppercase tracking-widest text-white">
+              Training Floor
+            </figcaption>
+          </figure>
+          <figure className="relative overflow-hidden rounded-none border border-white/10 bg-[#141414]">
+            <img
+              src={receptionImg}
+              alt="Gymshala reception desk with lockers"
+              loading="lazy"
+              className="aspect-[16/9] w-full object-cover"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-10 text-xs font-bold uppercase tracking-widest text-white">
+              Reception & Lockers
+            </figcaption>
+          </figure>
         </div>
         <div className="mt-6 overflow-hidden rounded-none border border-white/10">
           <iframe

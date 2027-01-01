@@ -1,27 +1,38 @@
 import { Link } from "react-router-dom";
-import logo from "../assets/imgs/logo.png";
+import logo from "../assets/logo/logo.webp";
 
-const quickLinks = ["Home", "Program", "Service", "Pricing", "Reviews"];
+const quickLinks = [
+  { label: "Home", to: "/" },
+  { label: "About Gymshala", to: "/about" },
+  { label: "Programs", to: "/programs" },
+  { label: "Training & Workout Plans", to: "/training-and-workout" },
+  { label: "Gallery", to: "/gallery" },
+  { label: "Reviews", to: "/reviews" },
+  { label: "Contact & Location", to: "/contact" },
+];
 const programs = [
-  "Strength Training",
-  "Fat Loss & Cardio",
-  "Muscle Building",
-  "Yoga & Mobility",
+  { label: "Strength Training", to: "/programs" },
+  { label: "Fat Loss & Cardio", to: "/programs" },
+  { label: "Muscle Building", to: "/training-and-workout" },
+  { label: "Yoga & Mobility", to: "/programs" },
+  { label: "Workout & Diet Plans", to: "/training-and-workout" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#050505] text-white">
+    <footer className="border-t border-white/10 bg-[#141414] text-white">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
         <div data-aos="fade-up" className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
-            <a href="/" className="inline-block leading-none">
-              <img src={logo} alt="Gymshala logo" className="h-12 w-auto" />
-            </a>
+            <Link to="/" aria-label="Gymshala home" className="inline-block leading-none">
+              <img src={logo} alt="Gymshala gym, Paschim Vihar Delhi logo" className="h-12 w-auto" />
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-gray-400">
-              The best fitness club in town. Build strength, burn fat and
-              become the most confident version of yourself.
+              Gymshala is a fitness club in Paschim Vihar, Delhi offering strength
+              training, cardio, yoga and personal coaching with workout plans and diet
+              charts. Build strength, burn fat and become the most confident version
+              of yourself.
             </p>
             <div className="mt-5 flex gap-3">
               {[
@@ -54,18 +65,18 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-[#feff00]">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-[#feff00]">
               Quick Links
-            </h3>
+            </h2>
             <ul className="mt-4 flex flex-col gap-2.5">
               {quickLinks.map((l) => (
-                <li key={l}>
-                  <a
-                    href="#"
+                <li key={l.label}>
+                  <Link
+                    to={l.to}
                     className="text-sm text-gray-400 transition hover:text-white"
                   >
-                    {l}
-                  </a>
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -73,18 +84,18 @@ export default function Footer() {
 
           {/* Programs */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-[#feff00]">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-[#feff00]">
               Programs
-            </h3>
+            </h2>
             <ul className="mt-4 flex flex-col gap-2.5">
               {programs.map((p) => (
-                <li key={p}>
-                  <a
-                    href="#"
+                <li key={p.label}>
+                  <Link
+                    to={p.to}
                     className="text-sm text-gray-400 transition hover:text-white"
                   >
-                    {p}
-                  </a>
+                    {p.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -92,9 +103,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-[#feff00]">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-[#feff00]">
               Visit Us
-            </h3>
+            </h2>
             <ul className="mt-4 flex flex-col gap-3 text-sm text-gray-400">
               <li>Shop No. 105, DDA Market, BG-6, Paschim Vihar, Delhi 110063</li>
               <li>

@@ -1,11 +1,17 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
+import strengthImg from "../assets/vids/barbell-deadlift-poster.webp";
+import cardioImg from "../assets/vids/spin-bike-training-poster.webp";
+import muscleImg from "../assets/imgs/physique-arm-flex-selfie.webp";
+import yogaImg from "../assets/vids/yoga-stretching-class-poster.webp";
 
 const programs = [
   {
     id: "01",
     title: "Strength Training",
     desc: "Build raw power with barbells, dumbbells and progressive overload.",
+    img: strengthImg,
+    alt: "Member lifting a loaded barbell in strength training",
     icon: (
       <path
         strokeLinecap="round"
@@ -18,6 +24,8 @@ const programs = [
     id: "02",
     title: "Fat Loss & Cardio",
     desc: "Burn calories fast with HIIT, treadmill, cycling and circuits.",
+    img: cardioImg,
+    alt: "Member training on a spin bike in the cardio zone",
     icon: (
       <path
         strokeLinecap="round"
@@ -30,6 +38,8 @@ const programs = [
     id: "03",
     title: "Muscle Building",
     desc: "Hypertrophy-focused splits to sculpt chest, back, arms and legs.",
+    img: muscleImg,
+    alt: "Muscular member flexing his bicep in a mirror selfie",
     icon: (
       <path
         strokeLinecap="round"
@@ -42,6 +52,8 @@ const programs = [
     id: "04",
     title: "Yoga & Mobility",
     desc: "Improve flexibility, posture and recovery with guided mobility.",
+    img: yogaImg,
+    alt: "Yoga stretching class on mats at Gymshala",
     icon: (
       <path
         strokeLinecap="round"
@@ -63,7 +75,7 @@ export default function Programs() {
   };
 
   return (
-    <section className="relative bg-[#060606] py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative bg-[#141414] py-16 text-white sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Header */}
         <div data-aos="fade-up" className="flex items-end justify-between gap-6">
@@ -115,6 +127,12 @@ export default function Programs() {
               data-aos-delay={(i % 4) * 80}
               className="group w-[78%] shrink-0 snap-center rounded-none border border-white/10 bg-white/[0.03] p-6 transition hover:border-[#feff00]/60 hover:bg-white/[0.05] sm:w-[46%] lg:w-auto"
             >
+              <img
+                src={p.img}
+                alt={p.alt}
+                loading="lazy"
+                className="mb-5 aspect-[16/10] w-full rounded-none border border-white/10 object-cover transition duration-500 group-hover:scale-[1.02]"
+              />
               <div className="flex items-start justify-between">
                 <span className="flex h-12 w-12 items-center justify-center rounded-none bg-[#feff00]/10 text-[#feff00]">
                   <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8}>
@@ -140,7 +158,13 @@ export default function Programs() {
         </div>
 
         {/* CTA */}
-        <div data-aos="fade-up" className="mt-10 flex justify-center">
+        <div data-aos="fade-up" className="mt-10 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/training-and-workout"
+            className="inline-flex items-center gap-2 rounded-none border border-white/20 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-[#feff00] hover:text-[#feff00] active:scale-95"
+          >
+            Workout &amp; Diet Plans
+          </Link>
           <Link
             to="/programs"
             className="inline-flex items-center gap-2 rounded-none bg-[#feff00] px-8 py-3.5 text-sm font-semibold text-black shadow-[0_0_30px_rgba(254,255,0,0.25)] transition hover:brightness-110 active:scale-95"

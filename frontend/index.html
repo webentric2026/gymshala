@@ -1,13 +1,125 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.png" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gymshala - Paschim Vihar</title>
+
+    <title>Best Gym in Paschim Vihar, Delhi | Gymshala</title>
+    <meta
+      name="description"
+      content="Gymshala is a gym in Paschim Vihar, Delhi for strength training, cardio, yoga &amp; personal coaching with workout and diet plans. Open Mon–Sat 6 AM–11 PM."
+    />
+    <meta
+      name="keywords"
+      content="gym in Paschim Vihar, best gym in Paschim Vihar Delhi, gym near me, personal trainer Paschim Vihar, workout plan, diet plan, strength training Delhi, cardio, yoga classes Paschim Vihar, Gymshala"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Gymshala, Paschim Vihar, Delhi" />
+    <meta name="theme-color" content="#141414" />
+    <link rel="canonical" href="https://gymshala.netlify.app/" />
+
+    <!-- Local SEO (Paschim Vihar, Delhi) -->
+    <meta name="geo.region" content="IN-DL" />
+    <meta name="geo.placename" content="Paschim Vihar, Delhi" />
+    <meta name="geo.position" content="28.663077;77.108603" />
+    <meta name="ICBM" content="28.663077, 77.108603" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gymshala" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Best Gym in Paschim Vihar, Delhi | Gymshala" />
+    <meta
+      property="og:description"
+      content="Gymshala is a gym in Paschim Vihar, Delhi for strength training, cardio, yoga &amp; personal coaching with workout and diet plans. Open Mon–Sat 6 AM–11 PM."
+    />
+    <meta property="og:url" content="https://gymshala.netlify.app/" />
+    <meta property="og:image" content="https://gymshala.netlify.app/og-image.webp" />
+    <meta property="og:image:alt" content="Training floor at Gymshala gym in Paschim Vihar, Delhi" />
+
+    <!--
+      Publishing checklist (optional):
+      - Add your Google Search Console verification meta tag here, e.g.
+        <meta name="google-site-verification" content="YOUR_CODE" />
+      - Add Google Analytics (gtag.js) here, or via Google Tag Manager.
+      Per-route titles/descriptions are maintained in src/lib/site.js
+      (ROUTE_SEO) and baked into static HTML by scripts/prerender-meta.mjs.
+    -->
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gymshala | Best Gym in Paschim Vihar, Delhi" />
+    <meta
+      name="twitter:description"
+      content="Gymshala is a gym in Paschim Vihar, Delhi for strength training, cardio, yoga &amp; personal coaching with workout and diet plans. Open Mon–Sat 6 AM–11 PM."
+    />
+    <meta name="twitter:image" content="https://gymshala.netlify.app/og-image.webp" />
+
+    <!-- LocalBusiness structured data (replaced per-page by the Seo component) -->
+    <script type="application/ld+json" data-seo-jsonld>
+      {
+        "@context": "https://schema.org",
+        "@type": "ExerciseGym",
+        "@id": "https://gymshala.netlify.app/#gym",
+        "name": "Gymshala",
+        "description": "Gym in Paschim Vihar, Delhi offering strength training, cardio, yoga, personal training, workout plans and diet plans with certified trainers.",
+        "url": "https://gymshala.netlify.app/",
+        "telephone": "+91 82878 71015",
+        "priceRange": "₹₹",
+        "logo": "https://gymshala.netlify.app/logo.webp",
+        "image": "https://gymshala.netlify.app/og-image.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Shop No. 105, First Floor, DDA Market, Block BG-6",
+          "addressLocality": "Paschim Vihar, Delhi",
+          "postalCode": "110063",
+          "addressCountry": "IN"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 28.663077, "longitude": 77.108603 },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Shop%20No.%20105%2C%20First%20Floor%2C%20DDA%20Market%2C%20Block%20BG-6%2C%20Paschim%20Vihar%2C%20Delhi%20110063",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "06:00",
+          "closes": "23:00"
+        },
+        "areaServed": ["Paschim Vihar", "Pitampura", "Nangloi", "Janakpuri", "Punjabi Bagh", "Rohini", "Delhi"],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.5",
+          "reviewCount": "35"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Gymshala — Gym in Paschim Vihar, Delhi</h1>
+        <p>
+          Strength training, cardio, yoga, personal training, workout plans and diet
+          plans with certified trainers. Open Monday to Saturday, 6 AM to 11 PM.
+        </p>
+        <address>
+          Shop No. 105, First Floor, DDA Market, Block BG-6, Paschim Vihar, Delhi
+          110063<br />
+          Phone: <a href="tel:+918287871015">+91 82878 71015</a>
+        </address>
+        <nav>
+          <a href="/">Home</a> · <a href="/about">About</a> ·
+          <a href="/programs">Programs</a> ·
+          <a href="/training-and-workout">Training &amp; Workout Plans</a> ·
+          <a href="/gallery">Gallery</a> · <a href="/reviews">Reviews</a> ·
+          <a href="/contact">Contact</a>
+        </nav>
+        <p>Please enable JavaScript to use the full Gymshala website.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

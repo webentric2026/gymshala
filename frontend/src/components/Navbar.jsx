@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import logo from "../assets/imgs/logo.png";
+import logo from "../assets/logo/logo.webp";
 
 const links = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Program", to: "/programs" },
+  { label: "Training", to: "/training-and-workout" },
   { label: "Gallery", to: "/gallery" },
   { label: "Reviews", to: "/reviews" },
 ];
@@ -52,7 +53,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50">
       {/* Temporary top info bar — hides on scroll */}
       <div
-        className={`overflow-hidden bg-[#0b0b0b] transition-all duration-300 ${scrolled ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
+        className={`overflow-hidden bg-[#141414] transition-all duration-300 ${scrolled ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
           }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 border-b border-white/10 px-5 py-1.5 text-xs text-white/70 sm:px-8 sm:text-[13px] lg:px-10">
@@ -98,7 +99,7 @@ export default function Navbar() {
       {/* Main navbar — transparent at top, black after scrolling */}
       <nav
         className={`relative z-50 transition-all duration-300 ${scrolled
-          ? "border-b border-white/10 bg-black/95 shadow-lg backdrop-blur"
+          ? "border-b border-white/10 bg-[#141414]/95 shadow-lg backdrop-blur"
           : "border-b border-transparent bg-transparent"
           }`}
       >
@@ -107,7 +108,7 @@ export default function Navbar() {
           <Link to="/" className="group leading-none">
             <div className="flex items-start gap-1">
               <span className="relative text-3xl font-black italic tracking-tight text-white">
-                <img src={logo} alt="Logo" className="h-10 w-auto sm:h-12" />
+                <img src={logo} alt="Gymshala gym, Paschim Vihar Delhi logo" className="h-10 w-auto sm:h-12" />
               </span>
             </div>
           </Link>
@@ -173,9 +174,10 @@ export default function Navbar() {
 
       {/* Mobile drawer — slides in from right, 70% width */}
       <aside
-        className={`fixed right-0 top-0 z-40 flex h-dvh w-[70%] max-w-[320px] flex-col border-l border-white/10 bg-[#0c0c0c] shadow-2xl transition-transform duration-300 ease-out lg:hidden ${open ? "translate-x-0" : "translate-x-full"
+        className={`fixed right-0 top-0 z-40 flex h-dvh w-[70%] max-w-[320px] flex-col border-l border-white/10 bg-[#141414] shadow-2xl transition-transform duration-300 ease-out lg:hidden ${open ? "translate-x-0" : "translate-x-full"
           }`}
         aria-hidden={!open}
+        inert={!open}
       >
         <div className="flex flex-1 flex-col overflow-y-auto px-6 pb-8 pt-24">
           <ul className="flex flex-col gap-1">
